@@ -8,7 +8,7 @@ function buildPools(game, draws) {
 
 // 各策略对每个号码给出 p_draw（本期开出的概率估计）与可读理由
 function rateNumber(n, opts) {
-  const { entry, freq, nDraws, count, range, recent, bigBound, categoryStats } = opts;
+  const { entry, freq, nDraws, count, range, recent, bigBound, categoryStats, pool = 'm' } = opts;
   const f = {};
   const reasons = [];
 
@@ -30,8 +30,8 @@ function rateNumber(n, opts) {
   // B. 近期热度（近8期）权重0.25
   let pdB;
   {
-    const re = recent.draws || [];
-    let c = 0; for (const d of re) if (d.m.includes(n)) c++;
+    const re = recent || [];
+    let c = 0; for (const d of re) if (d[pool].includes(n)) c++;
     pdB = clamp(.08 + c * .15, .08, .6);
     reasons.push({
       k: 'heat', w: .25, val: 1 - pdB,
@@ -147,7 +147,7 @@ export function predict(game, win, opts = {}) {
   }));
   const extras = [];
   for (let n = 1; n <= XR; n++) extras.push(rateNumber(n, {
-    entry: pools.extra[n], freq: xfreq, nDraws, count: XC, range: XR, recent, bigBound: Math.floor(XR / 2), categoryStats,
+    entry: pools.extra[n], freq: xfreq, nDraws, count: XC, range: XR, recent, bigBound: Math.floor(XR / 2), categoryStats, pool: 'x',
   }));
 
   // 按"不被开出概率"降序（越靠后越可能出现）；pDraw降序即最可能开出

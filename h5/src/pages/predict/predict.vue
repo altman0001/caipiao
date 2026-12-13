@@ -62,6 +62,25 @@
         </view>
       </view>
 
+      <!-- 每日 3 注 -->
+      <view v-if="picks" class="section fade-up">
+        <view class="sec-head">
+          <text class="h2">每日 3 注</text>
+          <text class="sub">按排除模型自动生成 · 目标期 {{ picks.nextIssue }}</text>
+        </view>
+        <view class="pick-list">
+          <view v-for="(it, i) in picks.picks" :key="'pk' + i" class="pick-row">
+            <text class="pick-no">第 {{ i + 1 }} 注</text>
+            <view class="pick-balls">
+              <Ball v-for="n in it.main" :key="'pm' + n" :num="n" :color="mainBallColor" size="md" />
+              <Ball v-for="n in it.extra" :key="'px' + n" :num="n" color="blue" size="md" />
+            </view>
+            <text class="pick-meta">和值 {{ it.sum }} · 奇偶 {{ it.odd }}:{{ it.even }} · 大小 {{ it.big }}:{{ it.small }} · 三区 {{ it.zones.join(':') }}</text>
+          </view>
+        </view>
+        <view class="big-hint">每日 12:00 自动按模型重算；号码仅用于统计研究，不构成投注建议。</view>
+      </view>
+
       <!-- 主号排除预测 -->
       <view class="section fade-up">
         <view class="sec-head">
@@ -208,6 +227,7 @@ import RankScore from '../../components/RankScore.vue';
 import { DATA } from '../../common/data.js';
 import { store } from '../../common/store.js';
 import { predict } from '../../common/lib/predict.js';
+import { PICKS } from '../../common/picks.js';
 import { pad, lerpColor } from '../../common/lib/format.js';
 
 const GR2 = '34,208,129'; // 绿 = 希望开出（低排除）
@@ -227,6 +247,7 @@ export default {
     tag() { return this.game.tag; },
     winNum() { return store.win === 'all' ? this.game.draws.length : parseInt(store.win, 10); },
     p() { return predict(this.game, this.winNum); },
+    picks() { return PICKS[this.store.game] || null; },
     mainBallColor() { return this.tag === 'dlt' ? 'orange' : 'red'; },
     mainExclCount() { return Math.round(this.game.mainRange * (this.effectivePct / 100)); },
     effectivePct() {
@@ -354,6 +375,13 @@ export default {
 .cand-label { font-size: 22rpx; color: var(--faint); letter-spacing: 1rpx; }
 .cand-n { color: var(--muted); font-weight: 700; }
 .cand-desc { font-size: 20rpx; color: var(--faint); margin-left: 14rpx; }
+
+.pick-list { display: flex; flex-direction: column; gap: 16rpx; }
+.pick-row { border-bottom: 1px solid var(--border); padding-bottom: 14rpx; }
+.pick-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.pick-no { font-size: 22rpx; color: var(--muted); }
+.pick-balls { display: flex; flex-wrap: wrap; gap: 8rpx; margin-top: 8rpx; }
+.pick-meta { display: block; font-size: 20rpx; color: var(--faint); margin-top: 8rpx; }
 
 .slider-row {
   display: flex;

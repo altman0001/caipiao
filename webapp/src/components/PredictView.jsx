@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { predict } from '../lib/predict.js';
+import { PICKS } from '../picks.js';
 import { lerpColor, pad } from '../lib/format.js';
 
 const GR2 = '34,208,129'; // 绿=希望开出低排除
@@ -22,6 +23,7 @@ export default function PredictView({ game, win }) {
   const mainCls = (n)=> tag==='dlt' ? 'orange' : 'red';
 
   const selRec = sel && p.mainNot.concat(p.extraNot).find(x=>x.n===sel);
+  const pk = PICKS[tag];
 
   const showTip = (e, it) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -64,6 +66,30 @@ export default function PredictView({ game, win }) {
           </div>
         </div>
       </div>
+
+      {/* 每日 3 注 */}
+      {pk && (
+        <div className="section">
+          <div className="sec-head">
+            <h2>每日 3 注</h2>
+            <span className="sub">按排除模型自动生成 · 目标期 {pk.nextIssue}（数据截至 {pk.latestIssue}）</span>
+            <span className="badge">3 注</span>
+          </div>
+          <div className="panel" style={{display:'grid',gap:12}}>
+            {pk.picks.map((it,i)=>(
+              <div key={i} style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap',paddingBottom:10,borderBottom:i<pk.picks.length-1?'1px dashed var(--border)':'none'}}>
+                <span className="dim" style={{minWidth:52}}>第 {i+1} 注</span>
+                <div className="balls">
+                  {it.main.map(n=> <span key={n} className={'ball xs '+mainCls(n)}>{pad(n)}</span>)}
+                  {it.extra.map(n=> <span key={'e'+n} className="ball xs blue">{pad(n)}</span>)}
+                </div>
+                <span className="dim" style={{fontSize:12}}>和值 {it.sum} · 奇偶 {it.odd}:{it.even} · 大小 {it.big}:{it.small} · 三区 {it.zones.join(':')}</span>
+              </div>
+            ))}
+          </div>
+          <div className="big-hint">每日 12:00 自动按模型重算；号码仅用于统计研究，不构成投注建议。</div>
+        </div>
+      )}
 
       {/* 主号码预测 */}
       <div className="section">

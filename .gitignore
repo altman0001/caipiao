@@ -8,12 +8,14 @@ webapp/node_modules/
 webapp/dist/
 webapp/package-lock.json.tmp
 webapp/src/predHistory.js
+webapp/src/picks.js
 
 # H5 (UniApp)
 h5/node_modules/
 h5/dist/
 h5/.vite/
 h5/src/common/predHistory.js
+h5/src/common/picks.js
 
 # OS / editor
 Thumbs.db
