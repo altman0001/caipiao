@@ -1,80 +1,80 @@
 {
   "ssq": {
-    "nextIssue": "26145",
-    "latestIssue": "26144",
-    "latestDate": "2026-12-15",
+    "nextIssue": "26146",
+    "latestIssue": "26145",
+    "latestDate": "2026-12-17",
     "picks": [
       {
         "main": [
-          2,
+          1,
           7,
           10,
           15,
-          21,
+          27,
           32
         ],
         "extra": [
-          16
+          10
         ],
-        "sum": 87,
-        "odd": 3,
-        "even": 3,
+        "sum": 92,
+        "odd": 4,
+        "even": 2,
         "big": 2,
         "small": 4,
         "zones": [
           3,
-          2,
-          1
+          1,
+          2
         ],
-        "avgP": 25.5
+        "avgP": 24.9
       },
       {
         "main": [
           2,
-          12,
-          15,
-          18,
-          27,
-          30
+          10,
+          14,
+          21,
+          22,
+          27
         ],
         "extra": [
           8
         ],
-        "sum": 104,
+        "sum": 96,
         "odd": 2,
         "even": 4,
         "big": 3,
         "small": 3,
         "zones": [
-          1,
+          2,
           3,
-          2
+          1
         ],
-        "avgP": 24
+        "avgP": 23.8
       },
       {
         "main": [
-          1,
-          7,
+          8,
+          15,
+          21,
           22,
-          27,
           30,
           32
         ],
         "extra": [
           14
         ],
-        "sum": 119,
-        "odd": 3,
-        "even": 3,
+        "sum": 128,
+        "odd": 2,
+        "even": 4,
         "big": 4,
         "small": 2,
         "zones": [
-          2,
           1,
-          3
+          3,
+          2
         ],
-        "avgP": 23.3
+        "avgP": 23.6
       }
     ]
   },
