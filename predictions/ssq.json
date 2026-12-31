@@ -4533,6 +4533,107 @@
       "excludedExtra": [
         9
       ],
+      "actualDate": "2026-12-31",
+      "actualMain": [
+        5,
+        15,
+        16,
+        17,
+        22,
+        31
+      ],
+      "actualExtra": [
+        8
+      ],
+      "hitMain": [
+        5,
+        15,
+        16,
+        17,
+        22,
+        31
+      ],
+      "hitExtra": [
+        8
+      ],
+      "falseExcludedMain": [],
+      "falseExcludedExtra": [],
+      "mainZeroFalseExclusion": true,
+      "extraZeroFalseExclusion": true,
+      "zeroFalseExclusion": true,
+      "status": "evaluated",
+      "evaluated": "2026-12-31",
+      "evaluatedAt": "2026-12-31T21:00:25.688Z"
+    },
+    {
+      "issue": "26152",
+      "generated": "2026-12-31",
+      "generatedAt": "2026-12-31T21:00:25.688Z",
+      "sourceLatestIssue": "26151",
+      "strategyId": "risk-budget-exclude",
+      "algorithmVersion": "predict-v2",
+      "window": "all",
+      "excludeRatio": null,
+      "excludeTarget": 0.5,
+      "snapshotSource": "generated",
+      "nDraws": 3548,
+      "keptMain": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "keptExtra": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "excludedMain": [
+        1,
+        21,
+        26
+      ],
+      "excludedExtra": [
+        1
+      ],
       "actualDate": null,
       "actualMain": null,
       "actualExtra": null,
